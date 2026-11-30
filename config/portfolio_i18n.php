@@ -52,6 +52,22 @@ return [
 
         // Services
         [
+            'id' => 'Membangun aplikasi web modern, ekosistem Software-as-a-Service (SaaS) multi-tenant, custom management system, serta Progressive Web Apps (PWA) dengan arsitektur Laravel, React, Node.js, dan database yang andal.',
+            'en' => 'Building modern web applications, multi-tenant Software-as-a-Service (SaaS) ecosystems, custom management systems, and Progressive Web Apps (PWA) powered by Laravel, React, Node.js, and reliable database architectures.',
+        ],
+        [
+            'id' => 'Merancang antarmuka web dan prototipe interaktif berbasis Figma serta membangun landing page berkonversi tinggi (lead conversion) yang responsif, ramah SEO, dan optimal di Google Core Web Vitals.',
+            'en' => 'Designing intuitive web interfaces and interactive Figma prototypes alongside high-converting landing pages optimized for responsiveness, SEO, and Google Core Web Vitals.',
+        ],
+        [
+            'id' => 'Memproduksi aset visual kreatif untuk branding dan media sosial—mulai dari desain grafis kampanye promosi, poster produk, video editing (reels & highlight), hingga pengelolaan serta optimasi Digital Ads.',
+            'en' => 'Producing creative visual assets for branding and social media—from promotional graphic design and product posters to reels & highlight video editing and Digital Ads campaign optimization.',
+        ],
+        [
+            'id' => 'Mengelola proyek klien secara end-to-end—mulai dari penggalian kebutuhan (requirement discovery), penyelarasan brief lintas tim kreatif & teknis, kontrol jadwal milestone, hingga QA testing dan serah terima produksi.',
+            'en' => 'Coordinating client projects end-to-end—from requirement discovery and cross-functional creative-technical brief alignment to milestone timeline tracking, QA testing, and production handover.',
+        ],
+        [
             'id' => 'Membangun aplikasi web berperforma tinggi dan terukur menggunakan ekosistem PHP, Laravel, JavaScript, React.js, Node.js, dan Tailwind CSS dengan arsitektur bersih dan responsif.',
             'en' => 'Building high-performance, scalable web applications powered by PHP, Laravel, JavaScript, React.js, Node.js, and Tailwind CSS with clean, responsive architecture.',
         ],

@@ -1415,7 +1415,7 @@ body::before {
 
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
   gap: 1.5rem;
 }
 
@@ -1423,7 +1423,7 @@ body::before {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 2.25rem 2rem;
+  padding: 2rem 1.65rem;
   position: relative;
   transition: transform var(--transition-smooth), border-color var(--transition-smooth), background var(--transition-smooth), box-shadow var(--transition-smooth);
   backdrop-filter: blur(10px);
@@ -1449,10 +1449,11 @@ body::before {
 
 .service-card-title {
   font-family: var(--font-display);
-  font-size: 2.1rem;
-  letter-spacing: 0.02em;
-  line-height: 1.1;
+  font-size: clamp(1.48rem, 1.8vw, 1.82rem);
+  letter-spacing: 0.015em;
+  line-height: 1.15;
   text-transform: uppercase;
+  overflow-wrap: break-word;
   margin-bottom: 1rem;
   color: var(--text-primary);
 }

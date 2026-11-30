@@ -337,41 +337,8 @@ class DatabaseSeeder extends Seeder
             Skill::create($skill);
         }
 
-        // 7. Services
-        $services = [
-            [
-                'number_label' => '01 // FULL-STACK APPS',
-                'title' => 'WEB & APP DEVELOPMENT',
-                'description' => 'Membangun aplikasi web berperforma tinggi dan terukur menggunakan ekosistem PHP, Laravel, JavaScript, React.js, Node.js, dan Tailwind CSS dengan arsitektur bersih dan responsif.',
-                'tags' => ['Laravel', 'React.js', 'Node.js', 'Tailwind CSS'],
-                'sort_order' => 1,
-            ],
-            [
-                'number_label' => '02 // ARCHITECTURE',
-                'title' => 'SAAS & CUSTOM MANAGEMENT',
-                'description' => 'Merancang arsitektur Software-as-a-Service multi-tenant, kontrol akses berbasis peran (RBAC), validasi geofencing GPS real-time, dan automasi reporting PDF.',
-                'tags' => ['Multi-tenant SaaS', 'Geofencing', 'Custom ERP', 'MySQL'],
-                'sort_order' => 2,
-            ],
-            [
-                'number_label' => '03 // PROGRESSIVE TECH',
-                'title' => 'PWA & DATABASE ENGINEERING',
-                'description' => 'Mengembangkan Progressive Web Apps (PWA) offline-first dengan sinkronisasi background, desain skema basis data relasional & non-relasional (MySQL, MongoDB), dan deployment server.',
-                'tags' => ['PWA', 'MongoDB', 'Docker', 'cPanel / VPS'],
-                'sort_order' => 3,
-            ],
-            [
-                'number_label' => '04 // DIGITAL CREATIVE',
-                'title' => 'LANDING PAGE & UI/UX',
-                'description' => 'Merancang antarmuka web intuitif berbasis Figma, landing page berkonversi tinggi, pengoptimalan kecepatan Google Core Web Vitals, dan integrasi aset kreatif.',
-                'tags' => ['Figma UI/UX', 'Lead Conversion', 'Canva / CapCut', 'SEO Opt'],
-                'sort_order' => 4,
-            ],
-        ];
-
-        foreach ($services as $srv) {
-            Service::updateOrCreate(['number_label' => $srv['number_label']], $srv);
-        }
+        // 7. Services (Web Dev, Digital Creative & Client Project Coordination)
+        self::syncServices();
 
         // 8. Work Processes
         $processes = [
@@ -445,6 +412,57 @@ class DatabaseSeeder extends Seeder
 
         foreach ($milestones as $m) {
             Milestone::create($m);
+        }
+    }
+
+    /**
+     * Synchronize the 4 service pillars covering Web Development, Digital Creative,
+     * and Client Project Coordination without touching other user-managed records.
+     */
+    public static function syncServices(): void
+    {
+        $legacySeedLabels = [
+            '01 // FULL-STACK APPS',
+            '02 // ARCHITECTURE',
+            '03 // PROGRESSIVE TECH',
+            '04 // CREATIVE DIGITAL',
+            '04 // DIGITAL CREATIVE',
+        ];
+        Service::whereIn('number_label', $legacySeedLabels)->delete();
+
+        $services = [
+            [
+                'number_label' => '01 // WEB & SYSTEM DEV',
+                'title' => 'WEB & SAAS DEVELOPMENT',
+                'description' => 'Membangun aplikasi web modern, ekosistem Software-as-a-Service (SaaS) multi-tenant, custom management system, serta Progressive Web Apps (PWA) dengan arsitektur Laravel, React, Node.js, dan database yang andal.',
+                'tags' => ['Laravel & React', 'SaaS & PWA', 'Custom ERP', 'MySQL / Server'],
+                'sort_order' => 1,
+            ],
+            [
+                'number_label' => '02 // UI/UX & LANDING',
+                'title' => 'LANDING PAGE & UI/UX',
+                'description' => 'Merancang antarmuka web dan prototipe interaktif berbasis Figma serta membangun landing page berkonversi tinggi (lead conversion) yang responsif, ramah SEO, dan optimal di Google Core Web Vitals.',
+                'tags' => ['Figma UI/UX', 'Landing Page', 'Lead Conversion', 'SEO & Speed Opt'],
+                'sort_order' => 2,
+            ],
+            [
+                'number_label' => '03 // DIGITAL CREATIVE',
+                'title' => 'CREATIVE DESIGN & VIDEO',
+                'description' => 'Memproduksi aset visual kreatif untuk branding dan media sosial—mulai dari desain grafis kampanye promosi, poster produk, video editing (reels & highlight), hingga pengelolaan serta optimasi Digital Ads.',
+                'tags' => ['Graphic Design', 'Video Editing', 'Canva / CapCut', 'Digital Ads'],
+                'sort_order' => 3,
+            ],
+            [
+                'number_label' => '04 // CLIENT COORDINATION',
+                'title' => 'CLIENT PROJECT COORDINATION',
+                'description' => 'Mengelola proyek klien secara end-to-end—mulai dari penggalian kebutuhan (requirement discovery), penyelarasan brief lintas tim kreatif & teknis, kontrol jadwal milestone, hingga QA testing dan serah terima produksi.',
+                'tags' => ['Requirement Discovery', 'Client Communication', 'Timeline & Scope', 'End-to-End QA'],
+                'sort_order' => 4,
+            ],
+        ];
+
+        foreach ($services as $srv) {
+            Service::updateOrCreate(['number_label' => $srv['number_label']], $srv);
         }
     }
 }

@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Education;
 use App\Models\ProfileSetting;
+use App\Models\Service;
 use App\Models\Testimonial;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
@@ -42,6 +43,13 @@ class PortfolioTest extends TestCase
         $response->assertSee('id="lang-switcher"', false);
         $response->assertSee('id="theme-toggle"', false);
         $response->assertDontSee(route('login'), false);
+
+        // Services focus covers Web Dev, Digital Creative, and Client Project Coordination
+        $response->assertSee('WEB & SAAS DEVELOPMENT');
+        $response->assertSee('LANDING PAGE & UI/UX');
+        $response->assertSee('CREATIVE DESIGN & VIDEO');
+        $response->assertSee('CLIENT PROJECT COORDINATION');
+        $response->assertDontSee('04 // CREATIVE DIGITAL');
 
         $this->get('/login')->assertStatus(200);
     }
@@ -254,6 +262,10 @@ class PortfolioTest extends TestCase
         $profile = ProfileSetting::current();
         $this->assertTrue($idIndexed->has($profile->sub_headline));
         $this->assertTrue($idIndexed->has($profile->about_statement));
+
+        foreach (Service::orderBy('sort_order')->get() as $service) {
+            $this->assertTrue($idIndexed->has($service->description), "Missing i18n pair for service [{$service->title}]");
+        }
 
         $profile->update(['cv_url' => 'https://example.com/cv-raihan.pdf']);
 
